@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# To-Do List Application
 
-## Getting Started
+A modern, responsive to-do list application built with **Next.js** and Tailwind CSS featuring dark mode support, timestamps, and local storage persistence.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+-  **Add, Complete, and Delete Tasks** - Full CRUD functionality for task management
+-  **Timestamps** - Automatic date and time tracking for each task creation
+-  **Dark Mode** - Toggle between light and dark themes with system preference detection
+-  **Local Storage** - Tasks and theme preferences persist across sessions
+-  **Responsive Design** - Works seamlessly on desktop and mobile devices
+-  **Smooth Animations** - Polished UI with hover effects and transitions
+-  **Task Counter** - Track remaining tasks at a glance
+
+## Technologies Used
+
+- **Next.js** - React framework with "use client" directive for client-side interactivity
+- **React** - UI component library with hooks (useState, useEffect)
+- **Tailwind CSS** - Utility-first styling framework
+- **Lucide React** - Beautiful icon library (Trash2, Plus, Check, Moon, Sun)
+- **Local Storage API** - Client-side data persistence
+
+## Installation
+
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
+4. Open [http://localhost:3000] in your browser
+
+## Usage
+
+- **Add a task**: Type in the input field and click "Add" or press Enter
+- **Complete a task**: Click the checkbox next to the task
+- **Delete a task**: Click the trash icon
+- **Toggle theme**: Click the sun/moon icon in the top right
+- **View timestamps**: Each task displays its creation date and time below the task text
+
+## Component Structure
+
+```
+TodoApp (Client Component)
+├── State Management
+│   ├── tasks (array of task objects with timestamps)
+│   ├── input (current input value)
+│   ├── darkMode (theme state)
+│   └── mounted (hydration check)
+├── Theme Toggle
+├── Task Input
+├── Task List
+│   └── Task Items (with date/time display)
+└── Task Counter
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Data Structure
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Each task is an object with the following properties:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```javascript
+{
+  id: number,           // Unique timestamp-based ID
+  text: string,         // Task description
+  completed: boolean,   // Completion status
+  createdAt: string     // ISO 8601 timestamp (e.g., "2025-11-04T14:30:00.000Z")
+}
+```
 
-## Learn More
+## Date/Time Format
 
-To learn more about Next.js, take a look at the following resources:
+Timestamps are displayed in a user-friendly format:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Date**: Short month, day, year (e.g., "Nov 4, 2025")
+- **Time**: 12-hour format with AM/PM (e.g., "2:30 PM")
+- **Combined**: "Nov 4, 2025 at 2:30 PM"
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Key Functions
 
-## Deploy on Vercel
+- `addTask()` - Creates new task with current timestamp
+- `toggleTask(id)` - Marks task as complete/incomplete
+- `deleteTask(id)` - Removes task from list
+- `formatDateTime(isoString)` - Converts ISO timestamp to readable format
+- `toggleTheme()` - Switches between light and dark mode
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Browser Support
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Works in all modern browsers that support:
+
+- ES6+ JavaScript
+- Local Storage API
+- CSS Custom Properties
+- Intl.DateTimeFormat (for date/time formatting)
+
+## Notes
+
+- Timestamps are stored in UTC and converted to local time for display
+- Old tasks created before the timestamp feature won't have dates (backward compatible)
+- Theme preference respects system dark mode settings by default
